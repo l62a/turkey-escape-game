@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turkey Escape! — A Thanksgiving Run</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>🦃 Turkey Escape!</h1>
+    <p class="tagline">Thanksgiving is coming. The farmer is coming faster. <strong>Run, Gobbles!</strong></p>
+  </header>
+
+  <div id="game-shell">
+    <canvas id="game" width="960" height="540" aria-label="Turkey Escape game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">DISTANCE</span><span id="hud-dist">0 m</span></div>
+      <div class="hud-box"><span class="hud-label">LIVES</span><span id="hud-lives">♥♥♥</span></div>
+      <div class="hud-box"><span class="hud-label">SPEED</span><span id="hud-speed">Lv 1</span></div>
+      <div class="hud-box"><span class="hud-label">BEST</span><span id="hud-best">0</span></div>
+      <button id="btn-pause" type="button" title="Pause (P)">⏸</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">🔊</button>
+    </div>
+    <div id="escape-bar" class="hidden"><div id="escape-fill"></div><span id="escape-text">ESCAPE: 0 / 1500 m</span></div>
+
+    <!-- Title screen -->
+    <div id="screen-title" class="screen">
+      <div class="panel">
+        <div class="big-turkey" aria-hidden="true">🦃</div>
+        <h2>Turkey Escape!</h2>
+        <p class="story">It's Thanksgiving morning on the farm. The oven is hot, the carving
+        knife is out, and Farmer Gus is right behind you. Sprint through the cornfield,
+        leap the ovens, fences and pumpkins, slide under the low branches, gobble up
+        corn — and make it <strong>1500&nbsp;m</strong> to the forest before he catches you!</p>
+        <div class="howto">
+          <div><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> — Jump</div>
+          <div><kbd>↓</kbd> / <kbd>S</kbd> — Slide</div>
+          <div><kbd>P</kbd> — Pause &nbsp;·&nbsp; <kbd>M</kbd> — Sound</div>
+          <div>🖱️ Click the buttons below, or tap the game, to jump / slide.</div>
+        </div>
+        <p class="rules">♥ 3 lives — every crash costs one and lets the farmer close in.
+        🌽 Corn +10 · golden corn +50 · 🪶 magic feather = one free hit.
+        Reach 1500&nbsp;m and you are free!</p>
+        <button id="btn-start" class="big-btn" type="button">▶&nbsp; Start Running!</button>
+        <p class="best-line">Best score: <span id="title-best">0</span> &nbsp;·&nbsp; Best distance: <span id="title-best-dist">0 m</span></p>
+      </div>
+    </div>
+
+    <!-- Pause screen -->
+    <div id="screen-pause" class="screen hidden">
+      <div class="panel">
+        <h2>⏸ Paused</h2>
+        <p>Gobbles is catching his breath… the farmer is not.</p>
+        <button id="btn-resume" class="big-btn" type="button">▶&nbsp; Keep Running</button>
+        <button id="btn-quit" class="small-btn" type="button">↩ Back to Title</button>
+      </div>
+    </div>
+
+    <!-- Caught screen -->
+    <div id="screen-caught" class="screen hidden">
+      <div class="panel">
+        <h2>😱 Caught!</h2>
+        <p id="caught-text">Farmer Gus got you…</p>
+        <div class="stats">
+          <div><span class="stat-label">SCORE</span><span id="final-score">0</span></div>
+          <div><span class="stat-label">DISTANCE</span><span id="final-dist">0 m</span></div>
+          <div><span class="stat-label">CORN</span><span id="final-corn">0</span></div>
+          <div><span class="stat-label">BEST</span><span id="final-best">0</span></div>
+        </div>
+        <p id="new-best" class="new-best hidden">🎉 New best score!</p>
+        <button id="btn-retry" class="big-btn" type="button">↻&nbsp; Run Again!</button>
+        <button id="btn-title-caught" class="small-btn" type="button">↩ Back to Title</button>
+      </div>
+    </div>
+
+    <!-- Escaped screen -->
+    <div id="screen-escaped" class="screen hidden">
+      <div class="panel win">
+        <h2>🎉 ESCAPED!</h2>
+        <p id="escaped-text">You made it to the forest! Thanksgiving dinner will have to be tofu this year.</p>
+        <div class="stats">
+          <div><span class="stat-label">SCORE</span><span id="win-score">0</span></div>
+          <div><span class="stat-label">TIME</span><span id="win-time">0 s</span></div>
+          <div><span class="stat-label">CORN</span><span id="win-corn">0</span></div>
+          <div><span class="stat-label">BEST</span><span id="win-best">0</span></div>
+        </div>
+        <p id="win-new-best" class="new-best hidden">🎉 New best score!</p>
+        <button id="btn-again" class="big-btn" type="button">↻&nbsp; Run Again!</button>
+        <button id="btn-title-win" class="small-btn" type="button">↩ Back to Title</button>
+      </div>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch-controls" class="hidden">
+      <button id="btn-jump" type="button">⬆ JUMP</button>
+      <button id="btn-slide" type="button">⬇ SLIDE</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>An original game, made for the make.fun bounty “Make the best turkey escape game”
+    (turkey-run-game-01). All art and sounds are drawn / synthesized in code — no images,
+    fonts or sounds are loaded from the network. Play it offline: just open
+    <code>game/index.html</code> in a desktop browser.</p>
+    <p>Controls: <kbd>Space</kbd>/<kbd>↑</kbd> jump · <kbd>↓</kbd> slide · <kbd>P</kbd> pause ·
+    <kbd>M</kbd> sound · <kbd>Enter</kbd> start / restart.</p>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

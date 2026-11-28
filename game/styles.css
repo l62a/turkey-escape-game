@@ -1,0 +1,160 @@
+/* Turkey Escape! — styles. All colours / layout are original; no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #2b1608 radial-gradient(circle at 50% -10%, #7a3b12 0%, #3a1c07 55%, #1d0e03 100%);
+  color: #fff3df;
+  min-height: 100vh;
+  padding: 18px 12px 30px;
+}
+
+#wrap { max-width: 1000px; margin: 0 auto; text-align: center; }
+
+header h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: 1px;
+  color: #ffb347;
+  text-shadow: 0 3px 0 #7a2d00, 0 6px 18px rgba(0, 0, 0, .6);
+}
+.tagline { margin-top: 4px; color: #ffd9a0; font-size: 15px; }
+.tagline strong { color: #ffe9b8; }
+
+#game-shell {
+  position: relative;
+  margin: 16px auto 0;
+  width: 960px;
+  max-width: 100%;
+  border: 4px solid #8a4b12;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .55), 0 0 0 4px rgba(255, 179, 71, .25);
+  background: #f7a83c;
+}
+canvas { display: block; width: 100%; height: auto; }
+
+/* ---- HUD ---- */
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; gap: 8px; align-items: stretch;
+  padding: 10px; pointer-events: none;
+}
+#hud.hidden, .hidden { display: none !important; }
+.hud-box {
+  background: rgba(43, 22, 8, .78);
+  border: 1px solid rgba(255, 179, 71, .55);
+  border-radius: 9px;
+  padding: 5px 12px;
+  min-width: 86px;
+  text-align: left;
+}
+.hud-label { display: block; font-size: 10px; letter-spacing: 2px; color: #ffb347; }
+.hud-box span:last-child { font-size: 20px; font-weight: 700; color: #fff; }
+#hud-lives { color: #ff5b6e !important; letter-spacing: 2px; }
+#hud button {
+  pointer-events: auto;
+  margin-left: auto;
+  background: rgba(43, 22, 8, .78);
+  color: #fff; border: 1px solid rgba(255, 179, 71, .55);
+  border-radius: 9px; font-size: 18px; padding: 0 12px; cursor: pointer;
+}
+#hud button + button { margin-left: 0; }
+#hud button:hover { background: rgba(122, 59, 18, .9); }
+
+#escape-bar {
+  position: absolute; left: 10px; right: 10px; bottom: 10px;
+  height: 18px; background: rgba(43, 22, 8, .7);
+  border: 1px solid rgba(255, 179, 71, .55); border-radius: 9px; overflow: hidden;
+}
+#escape-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #ffb347, #ff7b2f, #7ec850);
+  transition: width .2s linear;
+}
+#escape-text {
+  position: absolute; inset: 0; line-height: 18px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ---- Screens ---- */
+.screen {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(30, 14, 3, .55);
+  padding: 16px;
+}
+.panel {
+  background: rgba(58, 28, 7, .94);
+  border: 2px solid #ffb347;
+  border-radius: 16px;
+  padding: 22px 28px;
+  max-width: 620px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .6);
+}
+.panel.win { border-color: #7ec850; }
+.panel h2 { font-size: 34px; color: #ffb347; margin-bottom: 8px; }
+.panel.win h2 { color: #9be15d; }
+.big-turkey { font-size: 64px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.story { color: #ffe9c4; line-height: 1.55; font-size: 15px; margin: 6px 0 12px; }
+.howto {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px;
+  text-align: left; font-size: 13.5px; color: #ffd9a0;
+  background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+}
+.rules { font-size: 13.5px; color: #ffe9c4; line-height: 1.5; margin-bottom: 14px; }
+.best-line { margin-top: 12px; font-size: 13px; color: #ffb347; }
+kbd {
+  background: #fff3df; color: #5a2c05; border-radius: 5px;
+  padding: 1px 7px; font-family: inherit; font-weight: 700;
+  border-bottom: 2px solid #c98f3d;
+}
+.big-btn {
+  background: linear-gradient(180deg, #ffb347, #ff7b2f);
+  color: #3a1c07; border: none; border-radius: 12px;
+  font-size: 20px; font-weight: 800; font-family: inherit;
+  padding: 12px 30px; cursor: pointer;
+  box-shadow: 0 4px 0 #a34a00, 0 8px 18px rgba(0, 0, 0, .45);
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a34a00; }
+.small-btn {
+  display: block; margin: 12px auto 0;
+  background: transparent; color: #ffd9a0; border: 1px solid #ffb347;
+  border-radius: 8px; padding: 7px 16px; font-family: inherit; cursor: pointer;
+}
+.small-btn:hover { background: rgba(255, 179, 71, .15); }
+.stats {
+  display: flex; gap: 10px; justify-content: center; margin: 14px 0 4px; flex-wrap: wrap;
+}
+.stats > div {
+  background: rgba(0, 0, 0, .3); border-radius: 10px; padding: 8px 16px; min-width: 96px;
+}
+.stat-label { display: block; font-size: 10px; letter-spacing: 2px; color: #ffb347; }
+.stats span:last-child { font-size: 22px; font-weight: 700; }
+.new-best { color: #9be15d; font-weight: 700; margin-top: 8px; font-size: 17px; }
+
+#touch-controls {
+  position: absolute; left: 0; right: 0; bottom: 38px;
+  display: flex; justify-content: space-between; padding: 0 14px;
+  pointer-events: none;
+}
+#touch-controls button {
+  pointer-events: auto;
+  background: rgba(43, 22, 8, .75); color: #fff;
+  border: 2px solid #ffb347; border-radius: 12px;
+  font-size: 16px; font-weight: 700; font-family: inherit;
+  padding: 12px 20px; cursor: pointer;
+}
+#touch-controls button:active { background: rgba(255, 123, 47, .8); }
+
+footer { margin-top: 14px; font-size: 13px; color: #d9b48a; line-height: 1.6; }
+footer code { background: rgba(255, 179, 71, .15); padding: 1px 6px; border-radius: 5px; color: #ffe9b8; }
+
+@media (max-width: 640px) {
+  .howto { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .panel h2 { font-size: 26px; }
+  .hud-box { min-width: 0; padding: 4px 8px; }
+  .hud-box span:last-child { font-size: 16px; }
+}
